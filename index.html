@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pigeon, Please! — A Cozy Comedic Carrier-Pigeon Post Office Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrapper">
+    <div id="game-container">
+      
+      <!-- TOP LEDGER RIBBON / DAY SELECTOR -->
+      <div id="ledger-ribbon">
+        <div id="logo-title">
+          <span class="pigeon-icon">🕊️</span>
+          <h1>PIGEON, PLEASE!</h1>
+          <span class="subtitle">Post Office & Pigeonhole Bureau</span>
+        </div>
+        <div id="day-selector">
+          <button class="day-btn active" data-day="1">
+            <span class="day-num">DAY 1</span>
+            <span class="day-title">Wooden Cubbies</span>
+          </button>
+          <button class="day-btn" data-day="2">
+            <span class="day-num">DAY 2</span>
+            <span class="day-title">Blind Mailbag</span>
+          </button>
+          <button class="day-btn" data-day="3">
+            <span class="day-num">DAY 3</span>
+            <span class="day-title">Roof Blueprint</span>
+          </button>
+          <button class="day-btn" data-day="4">
+            <span class="day-num">DAY 4</span>
+            <span class="day-title">Telegraph Wire</span>
+          </button>
+        </div>
+        <div id="utility-controls">
+          <div id="coin-counter" title="Total Postal Tips">
+            <span class="coin-icon">🪙</span>
+            <span id="global-coins">0¢</span>
+          </div>
+          <button id="mute-btn" title="Toggle Sound">
+            <span class="mute-icon">🔊</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MAIN POST OFFICE COUNTER -->
+      <div id="post-counter">
+        
+        <!-- TOP ROW: CUSTOMER SERVICE WINDOW & POSTMASTER CITATION STATION -->
+        <div id="upper-station">
+          <!-- CUSTOMER WINDOW -->
+          <div id="customer-window">
+            <div class="window-arch"></div>
+            <div class="window-bars"></div>
+            <div id="customer-booth">
+              <canvas id="customer-canvas" width="220" height="150"></canvas>
+              <div id="patience-meter" class="calm">
+                <span class="patience-label">PATIENCE: CALM</span>
+                <div class="patience-bar"><div id="patience-fill"></div></div>
+              </div>
+            </div>
+            <div id="speech-bubble">
+              <p id="speech-text">Welcome to the Pigeonhole Bureau. Next in line!</p>
+              <div class="bubble-arrow"></div>
+            </div>
+          </div>
+
+          <!-- POSTMASTER CORNER & CITATION TUBE -->
+          <div id="postmaster-hook">
+            <div id="postmaster-portrait">
+              <canvas id="owl-canvas" width="70" height="70"></canvas>
+              <span class="owl-badge">POSTMASTER</span>
+            </div>
+            <div id="citation-rack">
+              <div class="hook-label">CITATIONS (MAX 3)</div>
+              <div class="citations-container">
+                <div class="citation-tag" id="cite-1"><span>1</span></div>
+                <div class="citation-tag" id="cite-2"><span>2</span></div>
+                <div class="citation-tag" id="cite-3"><span>3</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PNEUMATIC CITATION TUBE -->
+          <div id="pneumatic-station">
+            <div class="brass-pipe"></div>
+            <div id="pneumatic-container"></div>
+          </div>
+        </div>
+
+        <!-- LOWER ROW: THE WORKING DESK -->
+        <div id="desk-surface">
+          
+          <!-- LEFT DESK: ORDER SLIP, STAMPS, VIOLATION TICKETS -->
+          <div id="left-desk">
+            <!-- THE ORDER SLIP -->
+            <div id="order-slip-holder">
+              <div id="order-slip" class="paper-slip">
+                <div class="slip-header">
+                  <div class="slip-stamp-top">OFFICIAL POSTAL ORDER</div>
+                  <div class="slip-date">DAY <span id="slip-day-num">1</span> — CLIENT <span id="slip-client-num">1/3</span></div>
+                </div>
+                <div class="slip-body">
+                  <div class="client-name" id="slip-client-name">Grandma Bea</div>
+                  <div class="client-req-box">
+                    <div class="req-title">DELIVERY REQUIREMENTS:</div>
+                    <div class="req-desc" id="slip-req-text">6 pigeons across 3 cubbies, max 2 per cubby.</div>
+                  </div>
+                  <div class="php-math-hint" id="slip-math-hint">
+                    "Each cubby must hold at most 2 birds."
+                  </div>
+                </div>
+                <div class="slip-stamp-target" id="slip-stamp-target">
+                  <span class="stamp-placeholder">STAMP HERE</span>
+                </div>
+                <div id="slip-ink-mark"></div>
+              </div>
+            </div>
+
+            <!-- EMERGENCY REFUND PULL-TAB (Appears if Accepted an Impossible Task) -->
+            <div id="refund-tab-container">
+              <button id="refund-pull-tab" class="hidden">
+                <span class="tab-ring">⚠️</span>
+                <span class="tab-label">EMERGENCY REFUND (ABORT)</span>
+                <span class="tab-sub">"I was wrong, it's impossible!"</span>
+              </button>
+            </div>
+
+            <!-- THE RUBBER STAMP TRAY -->
+            <div id="stamp-tray">
+              <div class="tray-label">COMMIT BEFORE OPENING CAGES</div>
+              <div class="stamps-flex">
+                <div class="stamp-tool accept-stamp" id="stamp-accept" draggable="true">
+                  <div class="stamp-handle brass-handle"></div>
+                  <div class="stamp-base green-base">ACCEPT</div>
+                  <div class="stamp-shadow"></div>
+                </div>
+                <div class="stamp-tool deny-stamp" id="stamp-deny" draggable="true">
+                  <div class="stamp-handle brass-handle"></div>
+                  <div class="stamp-base red-base">DENY</div>
+                  <div class="stamp-shadow"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIOLATION TICKET DRAWER (Slides onto desk when DENY is stamped) -->
+            <div id="violation-drawer" class="hidden">
+              <div class="ticket-paper">
+                <div class="ticket-header">POSTAL REFUSAL & VIOLATION CITATION</div>
+                <p class="ticket-instructions">Select the exact failure condition to issue refusal:</p>
+                
+                <div class="ticket-section">
+                  <div class="section-label">1. CHOOSE VIOLATION RULE:</div>
+                  <div class="badge-buttons" id="violation-rules"></div>
+                </div>
+
+                <div class="ticket-section">
+                  <div class="section-label">2. CHOOSE PROOF REASON:</div>
+                  <div class="badge-buttons" id="violation-proofs"></div>
+                </div>
+
+                <button id="btn-issue-ticket" class="heavy-brass-btn">
+                  <span>✒️ ISSUE VIOLATION TICKET</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT DESK: INTERACTIVE PROPS & BIRDS -->
+          <div id="right-desk">
+            <div id="desk-prop-box">
+              <div id="prop-header">
+                <span id="prop-title">POST OFFICE CUBBIES</span>
+                <span id="prop-status">PADLOCKED</span>
+              </div>
+
+              <!-- THE DESK PROP DISPLAY -->
+              <div id="prop-display-area">
+                <!-- Padlock Overlay -->
+                <div id="padlock-overlay">
+                  <div class="brass-padlock">
+                    <div class="lock-shackle"></div>
+                    <div class="lock-body">
+                      <div class="keyhole"></div>
+                      <div class="lock-text">LOCKED UNTIL DECISION</div>
+                    </div>
+                  </div>
+                  <p class="lock-hint">Stamp ACCEPT or DENIED to inspect!</p>
+                </div>
+
+                <!-- Day 1: Cubby Wall -->
+                <div id="prop-cubbies" class="prop-subview hidden">
+                  <div class="cubbies-grid" id="cubbies-grid"></div>
+                  <div class="pigeon-crate-container">
+                    <div class="crate-label">WAITING CARRIERS (DRAG BIRDS)</div>
+                    <div class="pigeon-crate" id="pigeon-crate"></div>
+                  </div>
+                </div>
+
+                <!-- Day 2: Blind Mailbag -->
+                <div id="prop-mailbag" class="prop-subview hidden">
+                  <div class="bag-scene">
+                    <div class="mailbag-wrapper">
+                      <canvas id="mailbag-canvas" width="160" height="180"></canvas>
+                      <div class="bag-label">BLIND MAILBAG</div>
+                    </div>
+                    <div class="apprentice-wrapper">
+                      <canvas id="apprentice-canvas" width="120" height="160"></canvas>
+                      <div class="apprentice-bubble" id="apprentice-speech">"Ready to draw, boss!"</div>
+                    </div>
+                  </div>
+                  <div class="tray-container">
+                    <div class="tray-header">SORTER TRAY (ITEMS DRAWN)</div>
+                    <div class="sorting-tray" id="sorting-tray"></div>
+                    <div class="apprentice-step-indicator" id="mailbag-progress">No draws yet</div>
+                  </div>
+                </div>
+
+                <!-- Day 3: Roof Blueprint -->
+                <div id="prop-roof" class="prop-subview hidden">
+                  <div class="blueprint-canvas-container">
+                    <canvas id="roof-blueprint-canvas" width="420" height="320"></canvas>
+                    <div class="blueprint-overlay-text">ROOF LEDGE: 2m × 2m</div>
+                  </div>
+                  <div class="roof-crate-section">
+                    <div class="roof-status-bar" id="roof-status-text">
+                      Closest pair: — (Pecking limit: &le; 1.41m)
+                    </div>
+                    <div class="roof-pigeon-crate" id="roof-crate"></div>
+                  </div>
+                </div>
+
+                <!-- Day 4: Telegraph Wire -->
+                <div id="prop-wire" class="prop-subview hidden">
+                  <div class="wire-canvas-container">
+                    <canvas id="wire-canvas" width="420" height="300"></canvas>
+                    <div class="wire-legend">
+                      Click wire to toggle: 
+                      <span class="legend-item blue">■ Besties</span>
+                      <span class="legend-item red">■ Rivals</span>
+                      <span class="legend-item neutral">■ Unwired</span>
+                    </div>
+                  </div>
+                  <div class="wire-info-bar" id="wire-info-bar">Degrees / Triangles check...</div>
+                </div>
+
+                <!-- CHALK PROOF OVERLAY (Appears for violations / proof reveal) -->
+                <div id="chalk-proof-overlay" class="hidden">
+                  <canvas id="chalk-canvas"></canvas>
+                  <div class="chalk-explanation" id="chalk-explanation-text"></div>
+                  <button id="close-chalk-btn" class="chalk-btn">CONTINUE</button>
+                </div>
+              </div>
+
+              <!-- DESK CONTROLS / DISPATCH BELL & TIP JAR -->
+              <div id="desk-controls">
+                <div id="dispatch-bell-area">
+                  <div id="dispatch-bell" class="desk-toy">
+                    <div class="bell-dome"></div>
+                    <div class="bell-plunger"></div>
+                    <div class="bell-base"></div>
+                    <span class="bell-label">DISPATCH BELL</span>
+                  </div>
+                </div>
+                <div id="tip-jar-area">
+                  <div id="tip-jar" class="desk-toy">
+                    <div class="jar-lid"></div>
+                    <canvas id="jar-canvas" width="90" height="110"></canvas>
+                    <span class="jar-label">TIP JAR: <span id="tip-amount">0¢</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DESK TOYS & UPGRADES IN-PLACE -->
+          <div id="desk-toys-accessories">
+            <div id="toy-cat" class="hidden">
+              <canvas id="cat-canvas" width="100" height="80"></canvas>
+              <div class="cat-label">Pet Me! 🐾</div>
+            </div>
+            <div id="toy-coffee" class="hidden">
+              <div class="coffee-mug">
+                <div class="steam-particle"></div>
+                <div class="steam-particle"></div>
+                <div class="steam-particle"></div>
+                <div class="mug-body">☕</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BETWEEN-DAY SHOP / LEDGER OVERLAY -->
+      <div id="shop-overlay" class="modal-overlay hidden">
+        <div class="modal-box shop-box">
+          <div class="shop-header">
+            <h2>THE POSTMASTER'S DESK SHOP</h2>
+            <p class="shop-sub">Spend your tips on postal upgrades and office decor!</p>
+          </div>
+          <div class="shop-coins-banner">
+            <span>YOUR TIPS:</span>
+            <span id="shop-coins-display" class="gold-text">0¢</span>
+          </div>
+          <div class="shop-items-grid">
+            <div class="shop-item" data-item="caps">
+              <div class="shop-item-preview">🧢🕊️</div>
+              <h3>Tiny Mailman Caps</h3>
+              <p>Pigeons wear tiny blue postal caps (+5% cute coos!)</p>
+              <button class="shop-buy-btn" data-cost="30" data-id="caps">30¢ — BUY</button>
+            </div>
+            <div class="shop-item" data-item="cat">
+              <div class="shop-item-preview">🐱🐾</div>
+              <h3>Office Calico Cat</h3>
+              <p>Sits on the counter corner, purrs & swishes tail when petted!</p>
+              <button class="shop-buy-btn" data-cost="45" data-id="cat">45¢ — BUY</button>
+            </div>
+            <div class="shop-item" data-item="coffee">
+              <div class="shop-item-preview">☕♨️</div>
+              <h3>Steaming Coffee Mug</h3>
+              <p>Cozy hot brew with animated rising steam on the desk!</p>
+              <button class="shop-buy-btn" data-cost="20" data-id="coffee">20¢ — BUY</button>
+            </div>
+            <div class="shop-item" data-item="cushion">
+              <div class="shop-item-preview">🏆🟥</div>
+              <h3>Golden Stamp Cushion</h3>
+              <p>Fancy gilded border on stamp tray & gold ink particles!</p>
+              <button class="shop-buy-btn" data-cost="35" data-id="cushion">35¢ — BUY</button>
+            </div>
+          </div>
+          <div class="shop-footer">
+            <button id="close-shop-btn" class="heavy-brass-btn">START NEXT DAY ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME OVER MODAL (DEMOTED) -->
+      <div id="game-over-modal" class="modal-overlay hidden">
+        <div class="modal-box failure-box">
+          <div class="failure-stamp">DEMOTED</div>
+          <h2>3 CITATIONS RECEIVED!</h2>
+          <div class="failure-portrait">💼🧹🕊️</div>
+          <p class="failure-desc">
+            The Postmaster has demoted you to <strong>Feather Sweeper & Guano Scraper Second Class</strong>!
+          </p>
+          <div class="failure-stats">
+            <p>Day Failed: <strong id="fail-day-text">Day 1</strong></p>
+            <p>Reason: Failed pigeonhole logistics compliance.</p>
+          </div>
+          <button id="retry-day-btn" class="heavy-brass-btn">RETRY THIS DAY ↻</button>
+        </div>
+      </div>
+
+      <!-- VICTORY MODAL -->
+      <div id="victory-modal" class="modal-overlay hidden">
+        <div class="modal-box victory-box">
+          <div class="victory-stamp">PROMOTED</div>
+          <h2>GRAND MASTER OF PIGEONHOLES!</h2>
+          <div class="victory-trophy">🕊️🏆✉️</div>
+          <p class="victory-desc">
+            You successfully navigated all 12 customers, applied the Pigeonhole Principle with flawless accuracy, and kept the mail flying!
+          </p>
+          <div class="victory-stats">
+            <p>Total Tips Accumulated: <strong id="victory-tips">0¢</strong></p>
+            <p>Citations Dodged: <strong id="victory-citations">0/3</strong></p>
+            <p>Postal Bureau Rank: <strong>Grand Pigeonhole Comptroller</strong></p>
+          </div>
+          <div class="victory-actions">
+            <button id="victory-replay-btn" class="heavy-brass-btn">PLAY AGAIN ↻</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARTICLES OVERLAY -->
+      <div id="particles-overlay"></div>
+
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/customers.js"></script>
+  <script src="js/deskProps.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
